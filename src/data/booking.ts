@@ -8,7 +8,7 @@ import {
  * comp card PDF and the agency profile. Change a value here, not in each file.
  */
 export const PROFILE_FACTS = {
-  height: `5'9" / 175 cm`,
+  height: `5'10" / 177 cm`,
   city: "Pune, India",
   travel: "Available across India",
   languages: "English, Hindi",

@@ -13,14 +13,30 @@ interface ModelPortfolioDownloadProps {
 }
 
 /**
- * Small page previews of the comp card PDF (cover, comp card, short film page).
- * Regenerate these three images when the PDF changes (v8 pages 1, 7 and 4):
- *   pdftoppm -r 80 -f <page> -l <page> -jpeg -jpegopt quality=78 <pdf> <out>
+ * Slide previews of the comp card PDF (v9 is a landscape 16:9 deck): cover, polaroids, short film.
+ * Order matters for the fan-out animation: left card, front card, right card.
+ * Regenerate these three images when the PDF changes (v9 pages 1, 7 and 4):
+ *   pdftoppm -r 48 -f <page> -l <page> -jpeg -jpegopt quality=80 <pdf> <out>
  */
 const PREVIEWS = [
-  { src: "/downloads/comp-preview-1.jpg", alt: "Comp card cover — Nikhil Kubde", rotate: "-rotate-[5deg]", lift: "translate-y-3" },
-  { src: "/downloads/comp-preview-2.jpg", alt: "Composite card with measurements and six casting poses", rotate: "", lift: "scale-105 z-10" },
-  { src: "/downloads/comp-preview-3.jpg", alt: "Selected work — Ram India Group short film, behind the scenes", rotate: "rotate-[5deg]", lift: "translate-y-3" },
+  {
+    src: "/downloads/comp-preview-1.jpg",
+    alt: "Comp card cover — Nikhil Kubde, fashion and lifestyle model, based in Pune",
+    place: "left-0 top-[16%] w-[58%]",
+    tilt: "-rotate-[4deg]",
+  },
+  {
+    src: "/downloads/comp-preview-2.jpg",
+    alt: "Polaroids — front, side, back and three-quarter with measurements",
+    place: "left-[17%] top-0 z-10 w-[66%]",
+    tilt: "",
+  },
+  {
+    src: "/downloads/comp-preview-3.jpg",
+    alt: "Selected work — Ram India Group short film, behind the scenes",
+    place: "right-0 top-[16%] w-[58%]",
+    tilt: "rotate-[4deg]",
+  },
 ] as const;
 
 export default function ModelPortfolioDownload({
@@ -80,33 +96,31 @@ export default function ModelPortfolioDownload({
             </div>
           </div>
 
-          <ScrollReveal direction='fade' variant='fan'>
-            <div className='flex items-center justify-center -space-x-6 py-4 sm:-space-x-8'>
-              {PREVIEWS.map((page) => (
-                <div key={page.src} className='w-[34%] max-w-[240px]'>
-                  <a
-                    {...openProps}
-                    aria-label='Open the full comp card PDF'
-                    className={`relative block aspect-[1/1.414] overflow-hidden rounded-md bg-white shadow-premium ring-1 ring-black/10 transition-transform duration-500 ease-premium hover:-translate-y-2 ${page.rotate} ${page.lift}`}
-                  >
-                    <Image
-                      src={page.src}
-                      alt={page.alt}
-                      fill
-                      sizes='(max-width: 640px) 34vw, 240px'
-                      quality={75}
-                      loading='lazy'
-                      placeholder='blur'
-                      blurDataURL={IMAGE_BLUR_DATA_URL}
-                      className='object-cover'
-                    />
-                  </a>
-                </div>
-              ))}
-            </div>
+          <ScrollReveal direction='fade' variant='fan' className='relative mx-auto aspect-[2/1] w-full max-w-3xl'>
+            {PREVIEWS.map((page) => (
+              <div key={page.src} className={`absolute ${page.place}`}>
+                <a
+                  {...openProps}
+                  aria-label='Open the full comp card PDF'
+                  className={`relative block aspect-video overflow-hidden rounded-md bg-black shadow-premium ring-1 ring-black/10 transition-transform duration-500 ease-premium hover:-translate-y-2 ${page.tilt}`}
+                >
+                  <Image
+                    src={page.src}
+                    alt={page.alt}
+                    fill
+                    sizes='(max-width: 640px) 66vw, 520px'
+                    quality={80}
+                    loading='lazy'
+                    placeholder='blur'
+                    blurDataURL={IMAGE_BLUR_DATA_URL}
+                    className='object-cover'
+                  />
+                </a>
+              </div>
+            ))}
           </ScrollReveal>
           <p className='mt-4 text-center text-sm text-zinc-500'>
-            Tap a page to open the full PDF.
+            Tap a slide to open the full PDF.
           </p>
         </div>
       </div>
